@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil</title>
+  <link rel="stylesheet" href="profil.css">
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="log3.png" alt="Virksomhedens logo" width="80">
+  </a>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html">Forside</a></li>
+      <li><a href="about.html">Projekter</a></li>
+      <li><a href="om-mig.html">Om mig</a></li>
+      <li><a href="contact.html">Kontakt</a></li>
+      <li><a href="Personligt-projekter.html">Personlige projekter</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="card" onclick="openBox('red.mp4', 'Moving Art', 'Jeg har lavet Moving Art af Anna Anchers maleri Den røde stue i After Effects.')">
+    <video width="100%" controls>
+      <source src="red.mp4" type="video/mp4">
+    </video>
+    <h3>Moving Art</h3>
+  </div>
+
+  <div class="card" onclick="openBox('foggy.png', 'Godnat med Tood Frø', 'Jeg har lavet en plakat med Godnat med Tood Frø, til et børene værse.')">
+    <img src="foggy.png" alt="foggy">
+    <h3>Godnat med Tood Frø</h3>
+  </div>
+
+  <div class="card" onclick="openBox('gavegort.png', 'Gavekort', 'Jeg har designet et gavekort til Spejder Sport med fokus på farver og grafiske detaljer.')">
+    <img src="gavegort.png" alt="gavekort">
+    <h4>Gavekort</h4>
+  </div>
+
+  <div class="card" onclick="openBox('selvprotrat.png', 'Selvportræt', 'Jeg har lavet et digitalt selvportræt, hvor jeg har arbejdet med farver, former og detaljer for at skabe en illustration, der ligner mig.')">
+    <img src="selvprotrat.png" alt="selvportræt">
+    <h4>Selvportræt</h4>
+  </div>
+
+  <div class="card" onclick="openBox('takkekort.png', 'Takkekort', 'Billedet har et roligt og naturligt udtryk med bløde farver, men teksten kunne være tydeligere og lettere at læse.')">
+    <img src="takkekort.png" alt="takkekort">
+    <h4>Takkekort</h4>
+  </div>
+
+  <div class="card" onclick="openBox('Typografi.png', 'Typografi', 'Alle tre logoer har gode elementer, men kan forbedres ved at gøre teksten mere læsbar og designet tydeligere.')">
+    <img src="Typografi.png" alt="Typografi">
+    <h4>Typografi</h4>
+  </div>
+
+</div>
+
+<!-- Shadow Box -->
+
+<div id="shadowBox" class="shadow-overlay" onclick="closeOutside(event)">
+  <div class="shadow-content">
+
+    <span class="close" onclick="closeBox()">&times;</span>
+
+    <img id="boxImage" src="" alt="Projektbillede">
+
+    <h2 id="boxTitle"></h2>
+
+    <p id="boxInfo"></p>
+
+  </div>
+</div>
+
+<script>
+
+function openBox(image, title, info) {
+
+  document.getElementById("boxImage").src = image;
+  document.getElementById("boxTitle").innerText = title;
+  document.getElementById("boxInfo").innerText = info;
+
+  document.getElementById("shadowBox").style.display = "flex";
+}
+
+function closeBox() {
+  document.getElementById("shadowBox").style.display = "none";
+}
+
+function closeOutside(event) {
+  if (event.target.id === "shadowBox") {
+    closeBox();
+  }
+}
+
+</script>
+
+</body>
+</html>
